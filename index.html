@@ -1000,11 +1000,17 @@ html.tg-app #clips{
 }
 @media(max-aspect-ratio:1/1){
   html.tg-app #menu{
-    --lift:max(0px, calc(max(var(--tg-bottom, 0px), env(safe-area-inset-bottom)) - 4dvh));
+    --tg-lift:max(0px,calc(max(var(--tg-bottom,0px),env(safe-area-inset-bottom)) + 40px - 9dvh));
+    --lift:var(--tg-lift);
   }
   html.tg-app.tg-fullscreen #home{
-    top:max(12%, calc(var(--edge) + 46px));
+    /* Смещение заголовка не должно сдвигать выбор трассы за край. */
+    --banner:max(12dvh,calc(var(--edge) + 46px));
+    --lift:calc(var(--tg-lift) + var(--banner) - 12dvh);
+    top:var(--banner);
+    font-size:min(11.4vw,6.8dvh);
   }
+  html.tg-app.tg-fullscreen #school svg{display:none}
   html.tg-app.tg-fullscreen #language,
   html.tg-app.tg-fullscreen #visit{
     top:max(27%, calc(var(--edge) + 132px));
